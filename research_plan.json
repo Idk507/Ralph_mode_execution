@@ -1,0 +1,34 @@
+[
+  {
+    "id": "Q1",
+    "question": "What are the key principles behind harnessing agentic AI for decision-making processes?",
+    "topic": "Harness in Agentic AI",
+    "answered": true,
+    "finding_file": "findings\\Q1.md",
+    "answered_at": "2026-06-22T16:08:13.559354+00:00"
+  },
+  {
+    "id": "Q2",
+    "question": "What are the ethical considerations involved in the implementation of agentic AI systems?",
+    "topic": "Harness in Agentic AI",
+    "answered": true,
+    "finding_file": "findings\\Q2.md",
+    "answered_at": "2026-06-22T16:08:33.485508+00:00"
+  },
+  {
+    "id": "Q3",
+    "question": "How can harnessing agentic AI improve performance in autonomous systems across industries?",
+    "topic": "Harness in Agentic AI",
+    "answered": true,
+    "finding_file": "findings\\Q3.md",
+    "answered_at": "2026-06-22T16:08:47.020841+00:00"
+  },
+  {
+    "id": "Q4",
+    "question": "What are the challenges and limitations of harnessing agentic AI in real-world applications?",
+    "topic": "Harness in Agentic AI",
+    "answered": true,
+    "finding_file": "findings\\Q4.md",
+    "answered_at": "2026-06-22T16:09:06.662937+00:00"
+  }
+]
