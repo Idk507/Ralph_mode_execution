@@ -1,0 +1,58 @@
+[
+  {
+    "id": "B001",
+    "category": "bug",
+    "priority": "high",
+    "description": "Off-by-one error in pagination: last page is skipped",
+    "code_snippet": "def get_page_items(items, page, page_size):\n    start = page * page_size          # bug: should be (page-1)*page_size\n    end   = start + page_size\n    return items[start:end]\n",
+    "steps_to_verify": [
+      "Call get_page_items(list(range(10)), 1, 3) \u2192 should return [0, 1, 2]",
+      "Call get_page_items(list(range(10)), 3, 3) \u2192 should return [6, 7, 8]"
+    ],
+    "passes": true,
+    "fix_file": "fix_B001.py",
+    "fixed_at": "2026-06-18T14:13:42.607824+00:00"
+  },
+  {
+    "id": "B002",
+    "category": "bug",
+    "priority": "high",
+    "description": "Division by zero when input list is empty in average() function",
+    "code_snippet": "def average(numbers):\n    return sum(numbers) / len(numbers)   # raises ZeroDivisionError if empty\n",
+    "steps_to_verify": [
+      "average([]) \u2192 should return 0 or raise ValueError with message",
+      "average([1, 2, 3]) \u2192 should return 2.0"
+    ],
+    "passes": true,
+    "fix_file": "fix_B002.py",
+    "fixed_at": "2026-06-18T14:13:55.037403+00:00"
+  },
+  {
+    "id": "B003",
+    "category": "bug",
+    "priority": "medium",
+    "description": "SQL injection vulnerability: user input concatenated directly into query string",
+    "code_snippet": "def get_user(conn, username):\n    query = f\"SELECT * FROM users WHERE name = '{username}'\"  # SQL injection!\n    return conn.execute(query).fetchone()\n",
+    "steps_to_verify": [
+      "Input \"'; DROP TABLE users; --\" must not execute DDL",
+      "Normal usernames still return correct rows"
+    ],
+    "passes": true,
+    "fix_file": "fix_B003.py",
+    "fixed_at": "2026-06-18T14:14:10.462926+00:00"
+  },
+  {
+    "id": "B004",
+    "category": "bug",
+    "priority": "low",
+    "description": "Resource leak: file handle never closed when exception is raised",
+    "code_snippet": "def read_config(path):\n    f = open(path)           # never closed on exception\n    data = f.read()\n    config = json.loads(data)\n    f.close()\n    return config\n",
+    "steps_to_verify": [
+      "Pass a path to a malformed JSON file \u2192 file handle must be closed",
+      "Normal JSON files still parse correctly"
+    ],
+    "passes": true,
+    "fix_file": "fix_B004.py",
+    "fixed_at": "2026-06-18T14:14:23.128683+00:00"
+  }
+]
