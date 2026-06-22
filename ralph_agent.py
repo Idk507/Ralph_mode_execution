@@ -39,7 +39,7 @@ from openai import AzureOpenAI
 AZURE_OPENAI_ENDPOINT   = os.getenv("AZURE_OPENAI_ENDPOINT",   "")
 AZURE_OPENAI_API_KEY    = os.getenv("AZURE_OPENAI_API_KEY",    "")
 AZURE_OPENAI_API_VERSION= os.getenv("AZURE_OPENAI_API_VERSION","")
-AZURE_DEPLOYMENT_NAME   = os.getenv("AZURE_DEPLOYMENT_NAME",   "gpt-4o")       
+AZURE_DEPLOYMENT_NAME   = os.getenv("AZURE_DEPLOYMENT_NAME",   "")       
 
 MAX_ITERATIONS = 10
 WORKSPACE = Path(os.getenv("RALPH_WORKSPACE","."))
