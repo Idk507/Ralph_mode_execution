@@ -1,0 +1,37 @@
+
+[2026-06-18T14:13:42Z]
+PRD-B001 FIXED
+Explanation: The bug stemmed from an incorrect formula to calculate the start index for pagination. By changing the calculation from `page * page_size` to `(page - 1) * page_size`, we correctly align the logic with typical pagination conventions where the first page is `page=1`. I also added type hints and a doctest to conform to project conventions.
+Fix file: fix_B001.py
+
+[2026-06-18T14:13:55Z]
+PRD-B002 FIXED
+Explanation: The root issue was the lack of input validation in the `average()` function, which led to a division by zero when an empty list was processed. To address this, I added a conditional check (`if not numbers`) to validate the input and return `0` for empty lists. Alternatively, an exception could be raised—this depends on project requirements. This aligns with conventions on explicit error handling and safeguards against potential runtime crashes.
+Fix file: fix_B002.py
+
+[2026-06-18T14:14:10Z]
+PRD-B003 FIXED
+Explanation: The original implementation directly embedded the `username` into the SQL query using string concatenation, creating a vulnerability for SQL injection attacks. To fix this, I replaced the concatenation with parameterized queries, using a placeholder (`?`) and safely binding the `username` value. This ensures that user inputs cannot alter the intended structure of the query, preventing SQL injection risks in compliance with project conventions.
+Fix file: fix_B003.py
+
+[2026-06-18T14:14:23Z]
+PRD-B004 FIXED
+Explanation: The issue stemmed from potential resource leaks due to the file handle remaining open if an exception occurred prior to the `f.close()` line. By utilizing Python's `with` statement for file operations, the file handle is automatically closed, even if exceptions arise during `f.read()` or `json.loads`. This eliminates leaks and adheres to safe resource management practices. Additionally, catching exceptions and providing a descriptive error message ensures error handling remains user-friendly and robust.
+Fix file: fix_B004.py
+[2026-06-22 16:08:13 UTC] Question Q1 ANSWERED
+Summary: The key principles of harnessing agentic AI in decision-making involve autonomous adaptability, contextual understanding, proactive planning, and multi-agent collaboration. These systems are designed with sophisticated architectures that support reasoning, learning from past experiences, and evolving in dynamic environments.
+Sources used: 3
+Finding file: Q1.md
+[2026-06-22 16:08:33 UTC] Question Q2 ANSWERED
+Summary: Ethical considerations for agentic AI include managing potential biases, ensuring transparency, safeguarding privacy, and implementing robust accountability measures. These areas are critical as agentic AI systems gain autonomy and complexity.
+Sources used: 3
+Finding file: Q2.md
+[2026-06-22 16:08:47 UTC] Question Q3 ANSWERED
+Summary: Harnessing agentic AI improves performance across industries by enabling autonomous systems to make decisions and adapt dynamically, significantly reducing human intervention. Key applications include enhanced workflows, competitive operation models in advanced industries, and transformations in sectors like FinTech, healthcare, and retail.
+Sources used: 3
+Finding file: Q3.md
+[2026-06-22 16:09:06 UTC] Question Q4 ANSWERED
+Summary: Harnessing agentic AI in real-world applications presents challenges such as transparency issues, ethical dilemmas, accountability gaps, and bias in data. Additionally, technical limitations like robustness against adversarial threats and complexity in system design further complicate deployment.
+Sources used: 5
+Finding file: Q4.md
+[2026-06-22 16:09:13 UTC] Final report compiled â†’ final_report.md
